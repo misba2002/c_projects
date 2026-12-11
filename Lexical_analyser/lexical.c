@@ -527,17 +527,26 @@ Status check_close_bracket(char ch)
             }
             else if(ch=='"')
             {
+                int escape=0;
                 while(ch!=EOF)
                 {
                     word[word_index++]=ch;
                     ch = get_char(ptr);
-                    if(ch=='"')
+                    
+
+                    if(ch=='"' && escape==0 )
                     {
                         word[word_index++]=ch;
                         word[word_index++]='\0';
                         word_index=0;
                         break;
                     }
+                    if(ch=='\\' && escape==0)
+                    {
+                        escape=1;
+                    }
+                    else{ escape=0;}
+                    
                 }
                  if(add_token(token, "STRING_LITERAL") == failure)
                     return failure;
@@ -551,7 +560,7 @@ Status check_close_bracket(char ch)
             {
                 word[word_index++]=ch;
                 int ch = get_char(ptr);
-                if(isalnum(ch) || ch=='\t' || ch=='\r' || ch==' ' || ch =='\n' || ch=='\\'|| ch=='\'')
+                if(isalnum(ch))
                 {
                     word[word_index++]=ch;
                     ch = get_char(ptr);
