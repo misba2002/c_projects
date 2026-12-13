@@ -3,6 +3,8 @@
 #include"mp3.h"
 
 // main veiw function
+
+
 int display_view(MP3 mp3, char *argv[])
 {
      if(check_mp3_extension(argv,&mp3)==failure)
